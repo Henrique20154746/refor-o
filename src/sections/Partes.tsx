@@ -23,7 +23,7 @@ export function Hero() {
           <p className="order-2 mt-5 max-w-[54ch] md:order-none md:mt-6 text-[1.08rem] text-tinta">Organize seus atendimentos particulares com 300 atividades prontas para imprimir, 40 roteiros de aulas e ferramentas de acompanhamento dos alunos.</p>
           <div className="mt-4 flex flex-col gap-3 sm:items-start md:mt-6">
             <BotaoCompra local="hero" className={verde}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoCompra>
-            <p className="text-[.95rem] text-tinta/90">{config.precoTexto}, pagamento único. Material digital para baixar e imprimir: a caixa e as apostilas são ilustrativas.</p>
+            <p className="hidden text-[.95rem] text-tinta/90 md:block">{config.precoTexto}, pagamento único. Material digital para baixar e imprimir: a caixa e as apostilas são ilustrativas.</p>
           </div>
         </div>
       </div>
