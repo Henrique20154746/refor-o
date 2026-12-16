@@ -5,25 +5,26 @@ import { beneficios, bonus, faq, modulos, passos, rota, situacoes } from '../con
 import { ativo } from '../lib/ativo'
 import { definirPermissao, evento, iniciarPixel, permissao } from '../lib/pixel'
 
+const verde = 'bg-esmeralda text-white hover:bg-petroleo'
 const amarelo = 'bg-sol text-petroleo hover:bg-[#ffdc80]'
 
 export function Hero() {
   return (
-    <header id="inicio" className="relative overflow-hidden bg-petroleo text-creme">
-      <div className="lg:grid lg:min-h-[min(760px,92vh)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)]">
-        <div className="faixa flex flex-col justify-center pt-8 pb-9 lg:mr-0 lg:max-w-[640px] lg:py-16">
-          <p className="font-titulo text-xl font-semibold text-sol">Reforço que Rende</p>
-          <h1 className="mt-6 text-[clamp(2.3rem,1.5rem+3.4vw,4rem)] lg:mt-10">Transforme seu conhecimento em aulas de reforço escolar.</h1>
-          <p className="mt-5 max-w-[54ch] text-[1.08rem] text-creme/90">Organize seus atendimentos particulares com 300 atividades prontas para imprimir, 40 roteiros de aulas e ferramentas de acompanhamento dos alunos.</p>
-          <div className="mt-7 flex flex-col gap-3 sm:items-start">
-            <BotaoCompra local="hero" className={amarelo}>QUERO MEU KIT DE REFORÇO ESCOLAR</BotaoCompra>
-            <p className="text-[.95rem] text-creme/85">{config.precoTexto}, pagamento único. Material digital para baixar e imprimir.</p>
-          </div>
+    <header id="inicio" className="sobre-claro overflow-hidden bg-salvia text-petroleo">
+      <div className="faixa grid pt-7 pb-12 lg:min-h-[min(760px,92vh)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:content-center lg:gap-x-12 lg:py-12">
+        <div className="lg:self-end">
+          <p className="font-titulo text-xl font-semibold text-esmeralda">Reforço que Rende</p>
+          <h1 className="mt-4 text-[clamp(2.2rem,1.5rem+3vw,3.6rem)] lg:mt-7">Transforme seu conhecimento em aulas de reforço escolar.</h1>
         </div>
-        <div className="relative lg:min-h-full">
-          <img src={ativo('img/hero-1200.webp')} srcSet={`${ativo('img/hero-800.webp')} 800w, ${ativo('img/hero-1200.webp')} 1200w, ${ativo('img/hero-1800.webp')} 1800w`} sizes="(min-width:1024px) 62vw, 100vw"
-            width={1800} height={1350} fetchPriority="high" alt="Mesa com as apostilas do kit, um planejador aberto, atividades impressas e lápis"
-            className="entra aspect-[5/4] w-full object-cover object-[45%_60%] lg:absolute lg:inset-0 lg:h-full lg:object-[42%_55%]" />
+        <img src={ativo('img/kit-completo-1200.webp')} srcSet={`${ativo('img/kit-completo-800.webp')} 800w, ${ativo('img/kit-completo-1200.webp')} 1200w, ${ativo('img/kit-completo-1580.webp')} 1580w`} sizes="(min-width:1240px) 590px, (min-width:1024px) 50vw, (min-width:640px) 560px, 96vw"
+          width={1580} height={1366} fetchPriority="high" alt="Kit Reforço que Rende: caixa ilustrativa, apostila de roteiros de aula, os quatro bônus e quatro folhas de atividades"
+          className="entra -mx-2.5 mt-6 h-auto w-[calc(100%+20px)] max-w-none sm:mx-auto sm:w-full sm:max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center" />
+        <div className="lg:self-start">
+          <p className="mt-6 max-w-[54ch] text-[1.08rem] text-tinta">Organize seus atendimentos particulares com 300 atividades prontas para imprimir, 40 roteiros de aulas e ferramentas de acompanhamento dos alunos.</p>
+          <div className="mt-6 flex flex-col gap-3 sm:items-start">
+            <BotaoCompra local="hero" className={verde}>QUERO MEU KIT DE REFORÇO ESCOLAR</BotaoCompra>
+            <p className="text-[.95rem] text-tinta/90">{config.precoTexto}, pagamento único. Material digital para baixar e imprimir: a caixa e as apostilas são ilustrativas.</p>
+          </div>
         </div>
       </div>
     </header>
