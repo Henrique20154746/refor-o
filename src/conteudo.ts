@@ -10,13 +10,13 @@ export const rota = [
   { n: 'Acompanhar', i: 'estrela', d: 'Anote o percurso e decida o próximo passo.', u: 'Ficha individual e relatório mensal' },
 ]
 export const modulos = [
-  { id: 1, q: '80', t: 'Alfabetização', s: 'atividades', d: 'Vogais e alfabeto, consciência fonológica, famílias silábicas, formação de palavras e associação com imagens.', bg: 'bg-salvia text-petroleo', col: 'md:col-span-6' },
-  { id: 2, q: '90', t: 'Matemática', s: 'atividades', d: 'Números e quantidades, quatro operações, sequências e problemas com situações do dia a dia.', bg: 'bg-petroleo text-creme', col: 'md:col-span-6' },
-  { id: 3, q: '60', t: 'Leitura e interpretação', s: 'atividades', d: 'Textos infantis originais, perguntas de compreensão, vocabulário e histórias.', bg: 'bg-sol text-petroleo', col: 'md:col-span-4' },
-  { id: 4, q: '50', t: 'Português e escrita', s: 'atividades', d: 'Ortografia, frases, pontuação, produção de textos e escrita orientada.', bg: 'bg-esmeralda text-creme', col: 'md:col-span-4' },
-  { id: 5, q: '20', t: 'Raciocínio e atenção', s: 'atividades', d: 'Labirintos, sequências, desafios lógicos e jogos de observação.', bg: 'bg-petroleo text-creme', col: 'md:col-span-4' },
-  { id: 6, q: '40', t: 'Roteiros de aula', s: 'encontros de 45 a 60 minutos', d: 'Objetivo, materiais, aquecimento, explicação, atividades já indicadas, encerramento e registro.', bg: 'bg-salvia text-petroleo', col: 'md:col-span-6' },
-  { id: 7, q: 'Kit', t: 'Organização profissional', s: 'fichas em PDF, Word e Excel', d: 'Cadastro, agenda, presença, acompanhamento, relatório mensal, pagamentos e mensagens para a família.', bg: 'bg-sol text-petroleo', col: 'md:col-span-6' },
+  { id: 1, q: '80', t: 'Alfabetização', s: 'atividades', d: 'Vogais e alfabeto, consciência fonológica, famílias silábicas, formação de palavras e associação com imagens.', c: 'Letras, sons, sílabas e palavras.', bg: 'bg-salvia text-petroleo', col: 'md:col-span-6' },
+  { id: 2, q: '90', t: 'Matemática', s: 'atividades', d: 'Números e quantidades, quatro operações, sequências e problemas com situações do dia a dia.', c: 'Números, operações e problemas do dia a dia.', bg: 'bg-petroleo text-creme', col: 'md:col-span-6' },
+  { id: 3, q: '60', t: 'Leitura e interpretação', s: 'atividades', d: 'Textos infantis originais, perguntas de compreensão, vocabulário e histórias.', c: 'Textos originais, perguntas e vocabulário.', bg: 'bg-sol text-petroleo', col: 'md:col-span-4' },
+  { id: 4, q: '50', t: 'Português e escrita', s: 'atividades', d: 'Ortografia, frases, pontuação, produção de textos e escrita orientada.', c: 'Ortografia, pontuação e produção de textos.', bg: 'bg-esmeralda text-creme', col: 'md:col-span-4' },
+  { id: 5, q: '20', t: 'Raciocínio e atenção', s: 'atividades', d: 'Labirintos, sequências, desafios lógicos e jogos de observação.', c: 'Labirintos, desafios e observação.', bg: 'bg-petroleo text-creme', col: 'md:col-span-4' },
+  { id: 6, q: '40', t: 'Roteiros de aula', s: 'encontros de 45 a 60 minutos', d: 'Objetivo, materiais, aquecimento, explicação, atividades já indicadas, encerramento e registro.', c: 'Do aquecimento ao registro, com as atividades já indicadas.', bg: 'bg-salvia text-petroleo', col: 'md:col-span-6' },
+  { id: 7, q: 'Kit', t: 'Organização profissional', s: 'fichas em PDF, Word e Excel', d: 'Cadastro, agenda, presença, acompanhamento, relatório mensal, pagamentos e mensagens para a família.', c: 'Agenda, presença, relatórios e pagamentos.', bg: 'bg-sol text-petroleo', col: 'md:col-span-6' },
 ]
 export type Tipo = 'Exercícios' | 'Roteiros' | 'Fichas'
 export const amostras: { a: string; t: string; g: Tipo }[] = [

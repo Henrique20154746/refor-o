@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { BotaoCompra } from '../Compra'
+import { config } from '../config'
 import { amostras, type Tipo } from '../conteudo'
 import { ativo } from '../lib/ativo'
 import { evento } from '../lib/pixel'
@@ -25,7 +27,7 @@ export function Galeria() {
   }, [zoom])
 
   return (
-    <section id="amostras" className="bg-petroleo py-20 text-creme md:py-28">
+    <section id="amostras" className="bg-petroleo py-13 text-creme md:py-28">
       <div className="faixa">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -41,7 +43,7 @@ export function Galeria() {
         </div>
       </div>
       <ul ref={trilho} tabIndex={0} aria-label="Páginas do kit" onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); rolar(e.key === 'ArrowRight' ? 1 : -1) } }}
-        className="rolagem mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 md:px-[max(40px,calc((100vw-1120px)/2))]">
+        className="rolagem mt-6 md:mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 md:px-[max(40px,calc((100vw-1120px)/2))]">
         {lista.map((m, i) => (
           <li key={m.a} className="w-[66vw] max-w-[270px] flex-none snap-center">
             <button type="button" onClick={() => abrir(i)} aria-label={`Ampliar: ${m.t}`} className="group block w-full cursor-zoom-in text-left">
@@ -54,6 +56,10 @@ export function Galeria() {
       <div className="faixa mt-2 flex gap-3">
         <button type="button" onClick={() => rolar(-1)} className="min-h-11 cursor-pointer rounded-lg bg-white/10 px-5 font-semibold hover:bg-white/20">Anteriores</button>
         <button type="button" onClick={() => rolar(1)} className="min-h-11 cursor-pointer rounded-lg bg-white/10 px-5 font-semibold hover:bg-white/20">Próximas</button>
+      </div>
+      <div className="faixa mt-8 md:hidden">
+        <BotaoCompra local="amostras" className="w-full bg-sol text-petroleo hover:bg-[#ffdc80]">QUERO MEU KIT</BotaoCompra>
+        <p className="mt-3 text-center text-[.95rem] text-creme/85">{config.precoTexto}, pagamento único.</p>
       </div>
 
       <dialog ref={caixa} aria-label={atual ? `Página ampliada: ${atual.t}` : 'Página ampliada'} onClose={() => setAberta(null)}
