@@ -6,7 +6,8 @@ import { definirPermissao } from './lib/pixel'
 const ATUALIZADO = '16 de dezembro de 2026'
 const { email, whatsapp } = config.contato
 const contato = [email, whatsapp].filter(Boolean).join(' ou ') || 'o canal que será informado na página de contato antes da abertura das vendas'
-const vendedor = [config.vendedor.nome, config.vendedor.documento, config.vendedor.endereco].filter(Boolean).join(', ')
+const { nome, documento, endereco } = config.vendedor
+const vendedor = [nome || (documento && 'empresa inscrita no'), documento].filter(Boolean).join(nome ? ', ' : ' ') + (endereco ? `, ${endereco}` : '')
 const PENDENTE = 'Os dados da empresa responsável serão informados aqui antes da abertura das vendas.'
 
 function Folha({ t, children, data = true }: { t: string; children: ReactNode; data?: boolean }) {
@@ -22,7 +23,7 @@ function Folha({ t, children, data = true }: { t: string; children: ReactNode; d
 
 export const Privacidade = () => (
   <Folha t="Política de privacidade">
-    <p>Esta política explica quais dados são tratados nesta página e na compra do kit Reforço que Rende. {vendedor ? `O responsável é ${vendedor}.` : PENDENTE}</p>
+    <p>Esta política explica quais dados são tratados nesta página e na compra do kit Reforço que Rende. {vendedor ? `O responsável é ${nome ? '' : 'a '}${vendedor}.` : PENDENTE}</p>
     <h2>Ao visitar a página</h2>
     <ul><li>A página guarda no seu navegador, enquanto a aba estiver aberta, a origem da visita (por exemplo, o anúncio clicado). Essa informação segue com você até o checkout, para sabermos qual divulgação funcionou.</li><li>Com a sua permissão, usamos o Meta Pixel para medir visitas e cliques. Ele usa cookies e envia dados como endereço IP, navegador e ações na página para a Meta. Sem permissão, ele não é carregado.</li><li>O serviço de hospedagem registra dados técnicos de acesso, como IP e horário, por segurança.</li></ul>
     <h2>Ao comprar</h2>
@@ -61,6 +62,6 @@ export const Contato = () => (
     <h2>Para agilizar</h2>
     <p>Envie o nome e o e-mail usados na compra. Não mande dados do cartão nem informações de alunos.</p>
     <h2>Quem vende</h2>
-    <p>{vendedor ? `${vendedor}.` : PENDENTE}</p>
+    <p>{vendedor ? `Responsável: ${vendedor}.` : PENDENTE}</p>
   </Folha>
 )

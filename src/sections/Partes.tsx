@@ -261,7 +261,7 @@ export function Rodape() {
       <div className="faixa grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div><p className="font-titulo text-xl font-semibold text-sol">Reforço que Rende</p>
           <p className="mt-3 max-w-[66ch]">Material digital de apoio pedagógico. Não garante renda, contratação, habilitação profissional ou resultados de aprendizagem. Não substitui a escola nem avaliações de profissionais habilitados.</p>
-          <p className="mt-3">{nome ? <>{[nome, documento, endereco].filter(Boolean).join(', ')}</> : 'Os dados da empresa responsável serão informados antes da abertura das vendas.'}</p>
+          <p className="mt-3">{nome || documento ? <>{[nome, documento, endereco].filter(Boolean).join(', ')}</> : 'Os dados da empresa responsável serão informados antes da abertura das vendas.'}</p>
           {(email || whatsapp) && <p className="mt-1">{[email, whatsapp].filter(Boolean).join(', ')}</p>}
           <p className="mt-3 text-creme/75">Este site não faz parte da Meta e não é mantido por ela.</p></div>
         <nav aria-label="Informações legais" className="flex flex-col items-start">
