@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BotaoCompra } from '../Compra'
+import { BotaoCompra, BotaoOferta } from '../Compra'
 import { config, maisTaxa, vendasAbertas } from '../config'
 import { beneficios, bonus, faq, modulos, passos, rota, situacoes } from '../conteudo'
 import { ativo } from '../lib/ativo'
@@ -22,7 +22,7 @@ export function Hero() {
         <div className="flex flex-col lg:block lg:self-start">
           <p className="order-2 mt-5 max-w-[54ch] md:order-none md:mt-6 text-[1.08rem] text-tinta">Organize seus atendimentos particulares com 300 atividades prontas para imprimir, 40 roteiros de aulas e ferramentas de acompanhamento dos alunos.</p>
           <div className="mt-4 flex flex-col gap-3 sm:items-start md:mt-6">
-            <BotaoCompra local="hero" className={verde}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoCompra>
+            <BotaoOferta className={verde}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoOferta>
             <p className="hidden text-[.95rem] text-tinta/90 md:block">{config.precoTexto}{maisTaxa}, pagamento único. Material digital para baixar e imprimir: a caixa e as apostilas são ilustrativas.</p>
           </div>
         </div>
@@ -233,7 +233,7 @@ export function CtaFinal() {
         <div className="md:self-center md:pb-14">
           <h2 className="t2">Prepare sua próxima aula com mais organização.</h2>
           <p className="mt-5 max-w-[48ch] text-creme/90">300 atividades, 40 roteiros, fichas de acompanhamento e quatro bônus por {config.precoTexto}{maisTaxa}, em um pagamento único.</p>
-          <BotaoCompra local="final" className={`${amarelo} mt-7 w-full sm:w-auto`}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoCompra>
+          <BotaoOferta className={`${amarelo} mt-7 w-full sm:w-auto`}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoOferta>
         </div>
         <img src={ativo('img/m6.webp')} alt="Apostila de roteiros de aula com folhas impressas" width={760} height={760} loading="lazy" decoding="async" className="sombra mx-auto w-full max-w-[480px]" />
       </div>

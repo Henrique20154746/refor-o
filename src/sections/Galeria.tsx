@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BotaoCompra } from '../Compra'
+import { BotaoOferta } from '../Compra'
 import { config, maisTaxa } from '../config'
 import { amostras, type Tipo } from '../conteudo'
 import { ativo } from '../lib/ativo'
@@ -58,7 +58,7 @@ export function Galeria() {
         <button type="button" onClick={() => rolar(1)} className="min-h-11 cursor-pointer rounded-lg bg-white/10 px-5 font-semibold hover:bg-white/20">Próximas</button>
       </div>
       <div className="faixa mt-8 md:hidden">
-        <BotaoCompra local="amostras" className="w-full bg-sol text-petroleo hover:bg-[#ffdc80]">QUERO MEU KIT</BotaoCompra>
+        <BotaoOferta className="w-full bg-sol text-petroleo hover:bg-[#ffdc80]">QUERO MEU KIT</BotaoOferta>
         <p className="mt-3 text-center text-[.95rem] text-creme/85">{config.precoTexto}{maisTaxa}, pagamento único.</p>
       </div>
 

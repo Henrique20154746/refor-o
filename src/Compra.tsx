@@ -31,3 +31,8 @@ export function BotaoCompra({ children, local, className = '' }: { children: Rea
   if (!vendasAbertas) return <button type="button" className={cls} onClick={avisar}>{children}</button>
   return <a className={cls} href={href} onClick={() => evento('InitiateCheckout', { local })}>{children}</a>
 }
+
+/** Leva à oferta da própria página. Só o botão da oferta abre o checkout. */
+export function BotaoOferta({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <a href="#oferta" className={`botao cursor-pointer ${className}`}>{children}</a>
+}

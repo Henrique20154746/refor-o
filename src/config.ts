@@ -17,8 +17,8 @@ export const config = {
   preco: 27.9,
   precoTexto: 'R$\u00a027,90',
   /** Valor que o checkout soma ao preço. Se a Kirvano deixar de cobrar, deixe '' e a informação some da página. */
-  taxaTexto: 'R$\u00a00,99',
-  totalTexto: 'R$\u00a028,89',
+  taxaTexto: '',
+  totalTexto: 'R$\u00a027,90',
   moeda: 'BRL',
   checkoutUrl: linkKirvano(limpo(env.VITE_CHECKOUT_URL)),
   produtoPronto: limpo(env.VITE_PRODUTO_PRONTO) === 'true',
