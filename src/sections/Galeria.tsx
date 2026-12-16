@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BotaoCompra } from '../Compra'
-import { config } from '../config'
+import { config, maisTaxa } from '../config'
 import { amostras, type Tipo } from '../conteudo'
 import { ativo } from '../lib/ativo'
 import { evento } from '../lib/pixel'
@@ -59,7 +59,7 @@ export function Galeria() {
       </div>
       <div className="faixa mt-8 md:hidden">
         <BotaoCompra local="amostras" className="w-full bg-sol text-petroleo hover:bg-[#ffdc80]">QUERO MEU KIT</BotaoCompra>
-        <p className="mt-3 text-center text-[.95rem] text-creme/85">{config.precoTexto}, pagamento único.</p>
+        <p className="mt-3 text-center text-[.95rem] text-creme/85">{config.precoTexto}{maisTaxa}, pagamento único.</p>
       </div>
 
       <dialog ref={caixa} aria-label={atual ? `Página ampliada: ${atual.t}` : 'Página ampliada'} onClose={() => setAberta(null)}

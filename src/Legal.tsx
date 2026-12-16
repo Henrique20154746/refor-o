@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { config } from './config'
+import { config, maisTaxa } from './config'
 import { Rodape } from './sections/Partes'
 import { definirPermissao } from './lib/pixel'
 
@@ -43,7 +43,7 @@ export const Termos = () => (
     <h2>O que você compra</h2>
     <p>Um conjunto de arquivos digitais com 300 atividades, 40 roteiros de aula, fichas de organização, manual e quatro bônus. Não há envio de material impresso, aulas, mentoria ou certificado.</p>
     <h2>Preço e entrega</h2>
-    <p>O preço é {config.precoTexto}, em pagamento único. O acesso é enviado ao e-mail informado na compra depois da confirmação do pagamento. Para abrir todos os arquivos, você precisa de um leitor de PDF e de programas compatíveis com Word, Excel e PowerPoint.</p>
+    <p>O preço é {config.precoTexto}{maisTaxa}, em pagamento único. {maisTaxa && `O total é ${config.totalTexto} no Pix ou em uma vez no cartão. `}No cartão parcelado há acréscimo, informado antes do pagamento. O acesso é enviado ao e-mail informado na compra depois da confirmação do pagamento. Para abrir todos os arquivos, você precisa de um leitor de PDF e de programas compatíveis com Word, Excel e PowerPoint.</p>
     <h2>Arrependimento e reembolso</h2>
     <p>Você pode desistir da compra em até sete dias, contados do recebimento do acesso, como prevê o artigo 49 do Código de Defesa do Consumidor. O valor pago é devolvido integralmente. Para pedir, fale com {contato}.</p>
     <h2>Uso permitido</h2>

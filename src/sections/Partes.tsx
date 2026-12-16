@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BotaoCompra } from '../Compra'
-import { config, vendasAbertas } from '../config'
+import { config, maisTaxa, vendasAbertas } from '../config'
 import { beneficios, bonus, faq, modulos, passos, rota, situacoes } from '../conteudo'
 import { ativo } from '../lib/ativo'
 import { definirPermissao, evento, iniciarPixel, permissao } from '../lib/pixel'
@@ -23,7 +23,7 @@ export function Hero() {
           <p className="order-2 mt-5 max-w-[54ch] md:order-none md:mt-6 text-[1.08rem] text-tinta">Organize seus atendimentos particulares com 300 atividades prontas para imprimir, 40 roteiros de aulas e ferramentas de acompanhamento dos alunos.</p>
           <div className="mt-4 flex flex-col gap-3 sm:items-start md:mt-6">
             <BotaoCompra local="hero" className={verde}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoCompra>
-            <p className="hidden text-[.95rem] text-tinta/90 md:block">{config.precoTexto}, pagamento único. Material digital para baixar e imprimir: a caixa e as apostilas são ilustrativas.</p>
+            <p className="hidden text-[.95rem] text-tinta/90 md:block">{config.precoTexto}{maisTaxa}, pagamento único. Material digital para baixar e imprimir: a caixa e as apostilas são ilustrativas.</p>
           </div>
         </div>
       </div>
@@ -182,6 +182,7 @@ export function Oferta() {
           <div className="flex flex-col justify-center bg-petroleo p-7 text-creme md:p-10">
             <p className="text-creme/90">Kit completo com os quatro bônus</p>
             <p className="mt-1 font-titulo text-[clamp(3.1rem,2.4rem+2.6vw,4.4rem)] leading-none font-semibold whitespace-nowrap">{config.precoTexto}</p>
+            {maisTaxa && <p className="mt-2">{maisTaxa.trim()}. Total de {config.totalTexto} no Pix ou em 1x no cartão.</p>}
             <p className="mt-3">Pagamento único, sem mensalidade.</p>
             <BotaoCompra local="oferta" className={`${amarelo} mt-6 w-full`}>QUERO MEU KIT AGORA</BotaoCompra>
             <p className="mt-4 text-[.93rem] leading-snug text-creme/85">Pagamento processado pela Kirvano. Você tem 7 dias para desistir da compra.</p>
@@ -231,7 +232,7 @@ export function CtaFinal() {
       <div className="faixa grid items-end gap-4 pt-13 md:grid-cols-2 md:gap-12 md:pt-14">
         <div className="md:self-center md:pb-14">
           <h2 className="t2">Prepare sua próxima aula com mais organização.</h2>
-          <p className="mt-5 max-w-[48ch] text-creme/90">300 atividades, 40 roteiros, fichas de acompanhamento e quatro bônus por {config.precoTexto}, em um pagamento único.</p>
+          <p className="mt-5 max-w-[48ch] text-creme/90">300 atividades, 40 roteiros, fichas de acompanhamento e quatro bônus por {config.precoTexto}{maisTaxa}, em um pagamento único.</p>
           <BotaoCompra local="final" className={`${amarelo} mt-7 w-full sm:w-auto`}>QUERO MEU KIT<span className="hidden md:inline">&nbsp;DE REFORÇO ESCOLAR</span></BotaoCompra>
         </div>
         <img src={ativo('img/m6.webp')} alt="Apostila de roteiros de aula com folhas impressas" width={760} height={760} loading="lazy" decoding="async" className="sombra mx-auto w-full max-w-[480px]" />

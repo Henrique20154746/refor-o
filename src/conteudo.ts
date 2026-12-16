@@ -1,3 +1,5 @@
+import { config, maisTaxa } from './config'
+
 export const situacoes = [
   { t: 'O material está espalhado.', d: 'Uma folha no celular, outra na pasta da faculdade, outra em um link que não abre mais. Na hora da aula, falta justamente a que você queria.' },
   { t: 'Cada encontro começa em branco.', d: 'Você sabe o que a criança precisa aprender, mas monta o passo a passo de novo toda semana: como começar, o que explicar, quanto tempo dedicar.' },
@@ -62,6 +64,6 @@ export const faq = [
   { p: 'Como recebo os arquivos?', r: 'Tudo é digital. Depois da confirmação do pagamento, o acesso é enviado para o e-mail usado na compra. O kit vem em um arquivo ZIP, com PDFs, documentos do Word, planilhas e modelos do PowerPoint. Recomendamos baixar pelo computador. Nada é enviado pelos Correios.' },
   { p: 'Preciso imprimir todas as atividades?', r: 'Não. Imprima apenas as páginas do encontro. A versão em preto e branco não tem capa nem fundo colorido, para gastar menos tinta.' },
   { p: 'Posso reutilizar o material?', r: 'Sim. Você pode imprimir quantas vezes precisar para os seus próprios alunos. Não é permitido revender, publicar ou compartilhar os arquivos.' },
-  { p: 'Existe mensalidade?', r: 'Não. É um pagamento único de R$\u00a027,90.' },
+  { p: 'Existe mensalidade?', r: `Não. É um pagamento único de ${config.precoTexto}${maisTaxa}.` },
   { p: 'O kit garante renda?', r: 'Não. O kit é um material de apoio. Ele não garante renda, contratação, habilitação profissional ou resultados de aprendizagem. Isso depende da sua formação, da sua região, da procura e do percurso de cada criança.' },
 ]
