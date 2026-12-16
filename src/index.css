@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@font-face{font-family:'Playfair Display';src:url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@theme{
+  --color-petroleo:#173D35;--color-esmeralda:#176549;--color-sol:#F4CC68;--color-creme:#F8F5EC;--color-salvia:#E0E7D7;--color-tinta:#22342F;
+  --font-titulo:'Playfair Display',Georgia,serif;--font-sans:'Inter',system-ui,sans-serif;
+  --shadow-papel:0 1px 2px rgb(23 61 53/.12),0 14px 34px -12px rgb(23 61 53/.3);
+}
+@layer base{
+  html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+  body{background:#F8F5EC;color:#22342F;font-size:17px;line-height:1.6;overflow-x:clip}
+  h1,h2,h3{font-family:var(--font-titulo);font-weight:600;line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+  p{text-wrap:pretty}
+  :focus-visible{outline:3px solid #F4CC68;outline-offset:3px;border-radius:4px}
+  .sobre-claro :focus-visible{outline-color:#176549}
+  summary::-webkit-details-marker{display:none}
+}
+@utility faixa{width:100%;max-width:1200px;margin-inline:auto;padding-inline:20px;@media (width>=48rem){padding-inline:40px}}
+@utility t2{font-size:clamp(1.95rem,1.35rem + 2.5vw,3.1rem)}
+@utility botao{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:14px 26px;border-radius:10px;font-weight:700;font-size:1rem;line-height:1.25;transition:background-color .2s,transform .2s;&:active{transform:translateY(1px)}}
+.trilha path{stroke-dasharray:.1 13;stroke-linecap:round}
+.sombra{mask-image:linear-gradient(to right,transparent,#000 14%,#000 94%,transparent)}
+.rolagem{scrollbar-width:thin;scrollbar-color:#F4CC68 transparent}
+@media (prefers-reduced-motion:no-preference){
+  .entra{animation:entra .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes entra{from{opacity:0;transform:scale(1.035)}}
+  @supports (animation-timeline:view()){
+    .revela{animation:revela linear both;animation-timeline:view(block);animation-range:entry 10% cover 45%}
+    @keyframes revela{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+dialog{color:inherit}dialog::backdrop{background:rgb(12 32 28/.9)}
