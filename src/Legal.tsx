@@ -39,7 +39,7 @@ export const Privacidade = () => (
 
 export const Termos = () => (
   <Folha t="Termos de compra e uso">
-    <p>Estes termos valem para a compra e o uso do kit digital Reforço que Rende{vendedor ? `, vendido por ${vendedor}.` : `. ${PENDENTE}`}</p>
+    <p>Estes termos valem para a compra e o uso do kit digital Reforço que Rende{vendedor ? `, vendido ${nome ? "por" : "pela"} ${vendedor}.` : `. ${PENDENTE}`}</p>
     <h2>O que você compra</h2>
     <p>Um conjunto de arquivos digitais com 300 atividades, 40 roteiros de aula, fichas de organização, manual e quatro bônus. Não há envio de material impresso, aulas, mentoria ou certificado.</p>
     <h2>Preço e entrega</h2>
