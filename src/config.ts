@@ -33,4 +33,4 @@ const temContato = Boolean(config.contato.email || config.contato.whatsapp)
 
 /** A venda só abre com material pronto, checkout válido, contato e identificação preenchidos. */
 export const vendasAbertas =
-  config.produtoPronto && Boolean(config.checkoutUrl) && temContato && Boolean(config.vendedor.nome && config.vendedor.documento)
+  config.produtoPronto && Boolean(config.checkoutUrl) && temContato && Boolean(config.vendedor.documento)
