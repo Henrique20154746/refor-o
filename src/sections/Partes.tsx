@@ -237,30 +237,13 @@ export function CtaFinal() {
   )
 }
 
-/** Barra fixa no celular: só aparece quando nenhum outro botão de compra está à vista. */
-export function BarraCompra() {
-  const [visivel, setVisivel] = useState(false)
-  useEffect(() => {
-    const vistos = new Set<Element>()
-    const o = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target))); setVisivel(vistos.size === 0) })
-    for (const id of ['inicio', 'oferta', 'final', 'rodape']) { const el = document.getElementById(id); if (el) o.observe(el) }
-    return () => o.disconnect()
-  }, [])
-  return (
-    <div inert={!visivel} className={`fixed inset-x-0 bottom-0 z-30 border-t border-petroleo/15 bg-creme px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] transition-transform duration-300 md:hidden ${visivel ? '' : 'translate-y-full'}`}>
-      <div className="flex items-center gap-4"><p className="text-[.8rem] leading-tight text-tinta">Kit completo<span className="block text-[1.15rem] font-bold whitespace-nowrap text-petroleo">{config.precoTexto}</span></p>
-        <BotaoCompra local="barra_mobile" className="!min-h-12 flex-1 bg-petroleo !px-3 !py-2 text-creme">QUERO MEU KIT AGORA</BotaoCompra></div>
-    </div>
-  )
-}
-
 export function AvisoMedicao() {
   const [aberto, setAberto] = useState(false)
   useEffect(() => { if (!config.pixelId) return; iniciarPixel(); setAberto(permissao() === null) }, [])
   if (!aberto) return null
   const escolher = (p: 'sim' | 'nao') => { definirPermissao(p); setAberto(false) }
   return (
-    <div role="region" aria-label="Aviso de cookies" className="sobre-claro fixed inset-x-3 bottom-[84px] z-40 rounded-xl bg-white p-4 text-[.93rem] leading-snug text-tinta shadow-papel md:right-6 md:bottom-6 md:left-auto md:w-[400px]">
+    <div role="region" aria-label="Aviso de cookies" className="sobre-claro fixed inset-x-3 bottom-3 z-40 rounded-xl bg-white p-4 text-[.93rem] leading-snug text-tinta shadow-papel md:right-6 md:bottom-6 md:left-auto md:w-[400px]">
       <p>Usamos cookies da Meta para medir nossos anúncios, só com a sua permissão. <a className="underline" href="./privacidade.html">Saiba mais</a></p>
       <div className="mt-3 grid grid-cols-2 gap-2"><button type="button" onClick={() => escolher('nao')} className="min-h-11 cursor-pointer rounded-lg bg-salvia font-semibold text-petroleo">Recusar</button><button type="button" onClick={() => escolher('sim')} className="min-h-11 cursor-pointer rounded-lg bg-petroleo font-semibold text-creme">Permitir</button></div>
     </div>
